@@ -93,7 +93,7 @@ for i, n in enumerate(nodes):
     n.update(position={"x": 80 + 300 * i, "y": 280}, width=244, height=54, sourcePosition="right", targetPosition="left")
 dsl = {"version": "0.4.0", "kind": "app", "app": {"name": "Weekly report", "mode": "workflow", "icon": "📄", "icon_background": "#FFFFFF", "description": ""},
        "workflow": {"graph": {"nodes": nodes, "edges": edges, "viewport": {"x": 0, "y": 0, "zoom": 1}}, "features": {}, "environment_variables": [], "conversation_variables": []}}
-got = call("POST", "/apps/imports", ok=(200, 202), json={"mode": "yaml-content", "yaml_content": json.dumps(dsl)}).json()
+got = call("POST", "/apps/imports", ok=(200, 202), json={"mode": "yaml-content", "yaml_content": json.dumps(dsl, ensure_ascii=False)}).json()
 if got["status"] == "pending":
     got = call("POST", f"/apps/imports/{got['id']}/confirm").json()
 print("workflow imported", got["status"])
