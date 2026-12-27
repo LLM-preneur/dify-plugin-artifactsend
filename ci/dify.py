@@ -12,7 +12,7 @@ import time
 import requests
 
 base, package = sys.argv[1].rstrip("/") + "/console/api", sys.argv[2]
-PROVIDER = "llm-preneur/artifactsend/artifactsend"
+PROVIDER = "artifactsend/artifactsend/artifactsend"
 KEY = "as_test_key_for_ci"
 s = requests.Session()
 
