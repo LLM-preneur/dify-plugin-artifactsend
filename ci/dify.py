@@ -60,7 +60,7 @@ assert len(tools) == 6
 
 add = f"/workspaces/current/tool-provider/builtin/{PROVIDER}/add"
 bad = call("POST", add, ok=None, json={"credentials": {"api_key": "as_wrong"}, "type": "api-key", "name": "Wrong"})
-print("a wrong key", bad.status_code, bad.text[:300])
+print("a wrong key", bad.status_code, bad.text[-420:])
 assert bad.status_code >= 400
 call("POST", add, json={"credentials": {"api_key": KEY}, "type": "api-key", "name": "ArtifactSend"})
 creds = call("GET", f"/workspaces/current/tool-provider/builtin/{PROVIDER}/credentials").json()
@@ -68,10 +68,10 @@ assert KEY not in json.dumps(creds), "Dify shows the key hidden"
 print("key saved")
 
 
-def tool(node, name, label, **params):
+def tool(node, tool_name, label, /, **params):
     return {"id": node, "type": "custom", "data": {
         "type": "tool", "title": label, "provider_id": PROVIDER, "provider_name": PROVIDER, "provider_type": "builtin",
-        "plugin_unique_identifier": uid, "tool_name": name, "tool_label": label, "tool_configurations": {}, "tool_node_version": "2",
+        "plugin_unique_identifier": uid, "tool_name": tool_name, "tool_label": label, "tool_configurations": {}, "tool_node_version": "2",
         "tool_parameters": {k: {"type": "mixed", "value": v} for k, v in params.items()}}}
 
 
