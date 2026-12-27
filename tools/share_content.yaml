@@ -1,0 +1,107 @@
+identity:
+  name: share_content
+  author: llm-preneur
+  label:
+    en_US: "Share Content"
+description:
+  human:
+    en_US: "Turn Markdown or HTML your app wrote into a page with its own link, and see who reads it."
+  llm: "Publish a finished report, proposal, memo or web page as a tracked link that someone outside can open in a browser. Use it when the user wants to send, share or publish text or HTML written in this app. Pass the whole document, never a summary. Returns the link. To share an existing file or web address, use share_file."
+parameters:
+  - name: content
+    type: string
+    required: true
+    label:
+      en_US: "Content"
+    human_description:
+      en_US: "The Markdown or HTML to publish, usually the text of an LLM step."
+    llm_description: "The complete document in Markdown or HTML, from the first line to the last. Everything in it is visible to readers."
+    form: llm
+  - name: format
+    type: select
+    required: false
+    default: "markdown"
+    label:
+      en_US: "Format"
+    human_description:
+      en_US: "Markdown becomes a clean page with headings, tables and code. HTML is shown as you wrote it."
+    llm_description: "markdown for Markdown text, html for a complete HTML page."
+    form: llm
+    options:
+      - value: "markdown"
+        label:
+          en_US: "Markdown"
+      - value: "html"
+        label:
+          en_US: "HTML"
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: "Title"
+    human_description:
+      en_US: "What readers see at the top. Leave it empty to use the title in the content or file."
+    llm_description: "A short title readers will see. Leave empty to use the title already in the content or file."
+    form: llm
+  - name: access
+    type: select
+    required: false
+    default: "email"
+    label:
+      en_US: "Who Can Open It"
+    human_description:
+      en_US: "Asking for an email tells you who read it."
+    llm_description: "email lets in anyone who types an email. verified asks them to prove it with Google or a code. public asks for nothing, so readers stay unnamed. Use email unless the user asked for something else."
+    form: llm
+    options:
+      - value: "email"
+        label:
+          en_US: "Anyone who gives an email"
+      - value: "verified"
+        label:
+          en_US: "Only people who prove their email"
+      - value: "public"
+        label:
+          en_US: "Anyone with the link"
+  - name: allow_only
+    type: string
+    required: false
+    label:
+      en_US: "Only These People"
+    human_description:
+      en_US: "Emails, or domains such as @example.com, with commas between them. People on the list prove their email first. Leave it empty to let in anyone the setting above allows."
+    llm_description: "Emails or domains (@example.com), separated by commas, when only these people may open it. Leave empty otherwise. Never guess an email address."
+    form: llm
+  - name: expires_on
+    type: string
+    required: false
+    label:
+      en_US: "Expires On"
+    human_description:
+      en_US: "The link closes when this day ends (UTC), for example 2030-01-31. A date and time also works. Leave it empty for no end date."
+    llm_description: "The day the link closes as YYYY-MM-DD, or an ISO 8601 date and time. Leave empty for no end date."
+    form: llm
+  - name: folder
+    type: string
+    required: false
+    label:
+      en_US: "Folder"
+    human_description:
+      en_US: "The name of a folder you already have in ArtifactSend. Leave it empty for no folder."
+    llm_description: "The name of an existing ArtifactSend folder, only when the user named one."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: "The link to send."
+    id:
+      type: string
+      description: "The link's id. The other tools take it as Link."
+    title:
+      type: string
+      description: "The title readers see."
+extra:
+  python:
+    source: tools/share_content.py

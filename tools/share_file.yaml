@@ -1,0 +1,118 @@
+identity:
+  name: share_file
+  author: llm-preneur
+  label:
+    en_US: "Share File"
+description:
+  human:
+    en_US: "Share a PDF, Office file, image or web page as a link, and see who reads it."
+  llm: "Share one existing file from this app (PDF, Word, PowerPoint, Excel, CSV, image, HTML or Markdown), or one public web address, as a tracked link that someone outside can open in a browser. Fill in file or url, never both. Returns the link. To publish text written in this conversation, use share_content."
+parameters:
+  - name: file
+    type: file
+    required: false
+    label:
+      en_US: "File"
+    human_description:
+      en_US: "A file from an earlier step, up to 50 MB. PDF, Word, PowerPoint, Excel, CSV, image, HTML or Markdown."
+    llm_description: "The file to share. Leave empty when url is filled in."
+    form: llm
+  - name: url
+    type: string
+    required: false
+    label:
+      en_US: "Web Address"
+    human_description:
+      en_US: "A public page to copy, or the download address of a file. ArtifactSend opens it once. Use it instead of File."
+    llm_description: "A public https address of a page or file. Only an address the user gave. Leave empty when file is filled in."
+    form: llm
+  - name: file_name
+    type: string
+    required: false
+    label:
+      en_US: "File Name"
+    human_description:
+      en_US: "With its extension, such as deck.pdf. Leave it empty to use the file's own name."
+    llm_description: "A name with its extension, such as deck.pdf. Leave empty to keep the file's own name."
+    form: llm
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: "Title"
+    human_description:
+      en_US: "What readers see at the top. Leave it empty to use the title in the content or file."
+    llm_description: "A short title readers will see. Leave empty to use the title already in the content or file."
+    form: llm
+  - name: access
+    type: select
+    required: false
+    default: "email"
+    label:
+      en_US: "Who Can Open It"
+    human_description:
+      en_US: "Asking for an email tells you who read it."
+    llm_description: "email lets in anyone who types an email. verified asks them to prove it with Google or a code. public asks for nothing, so readers stay unnamed. Use email unless the user asked for something else."
+    form: llm
+    options:
+      - value: "email"
+        label:
+          en_US: "Anyone who gives an email"
+      - value: "verified"
+        label:
+          en_US: "Only people who prove their email"
+      - value: "public"
+        label:
+          en_US: "Anyone with the link"
+  - name: allow_only
+    type: string
+    required: false
+    label:
+      en_US: "Only These People"
+    human_description:
+      en_US: "Emails, or domains such as @example.com, with commas between them. People on the list prove their email first. Leave it empty to let in anyone the setting above allows."
+    llm_description: "Emails or domains (@example.com), separated by commas, when only these people may open it. Leave empty otherwise. Never guess an email address."
+    form: llm
+  - name: downloads
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: "Allow Downloads"
+    human_description:
+      en_US: "Readers get a Download button for a PDF, Office file or image."
+    llm_description: "true only when the user wants readers to be able to download the file."
+    form: llm
+  - name: expires_on
+    type: string
+    required: false
+    label:
+      en_US: "Expires On"
+    human_description:
+      en_US: "The link closes when this day ends (UTC), for example 2030-01-31. A date and time also works. Leave it empty for no end date."
+    llm_description: "The day the link closes as YYYY-MM-DD, or an ISO 8601 date and time. Leave empty for no end date."
+    form: llm
+  - name: folder
+    type: string
+    required: false
+    label:
+      en_US: "Folder"
+    human_description:
+      en_US: "The name of a folder you already have in ArtifactSend. Leave it empty for no folder."
+    llm_description: "The name of an existing ArtifactSend folder, only when the user named one."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: "The link to send."
+    id:
+      type: string
+      description: "The link's id. The other tools take it as Link."
+    title:
+      type: string
+      description: "The title readers see."
+extra:
+  python:
+    source: tools/share_file.py

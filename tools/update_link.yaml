@@ -1,0 +1,115 @@
+identity:
+  name: update_link
+  author: llm-preneur
+  label:
+    en_US: "Update Link"
+description:
+  human:
+    en_US: "Change who can open a link, when it expires and if it can be downloaded, or turn it off."
+  llm: "Change the settings of one ArtifactSend link. Use it when the user wants to turn a link off or on, set or remove an end date, limit who can open it, or allow downloads. Fill in only what should change. Other links to the same file keep their own settings. Changes take effect at once, so act only on a clear request from the user."
+parameters:
+  - name: link
+    type: string
+    required: true
+    label:
+      en_US: "Link"
+    human_description:
+      en_US: "The link to change. Paste its address or use its id."
+    llm_description: "An ArtifactSend link such as https://artifactsend.com/d/ab12cd34, or its id."
+    form: llm
+  - name: access
+    type: select
+    required: false
+    default: "unchanged"
+    label:
+      en_US: "Who Can Open It"
+    human_description:
+      en_US: "Asking for an email tells you who read it."
+    llm_description: "email lets in anyone who types an email, verified asks them to prove it, public asks for nothing. Use unchanged unless the user asked to change it."
+    form: llm
+    options:
+      - value: "unchanged"
+        label:
+          en_US: "Leave as it is"
+      - value: "email"
+        label:
+          en_US: "Anyone who gives an email"
+      - value: "verified"
+        label:
+          en_US: "Only people who prove their email"
+      - value: "public"
+        label:
+          en_US: "Anyone with the link"
+  - name: allow_only
+    type: string
+    required: false
+    label:
+      en_US: "Only These People"
+    human_description:
+      en_US: "Emails, or domains such as @example.com, with commas between them. This replaces the list the link has, and people prove their email first. Type anyone to remove the list. Leave it empty to keep it."
+    llm_description: "Emails or domains separated by commas. Replaces the current list. Use the word anyone to remove the list. Leave empty to keep it. Never guess an email address."
+    form: llm
+  - name: expires_on
+    type: string
+    required: false
+    label:
+      en_US: "Expires On"
+    human_description:
+      en_US: "The link closes when this day ends (UTC), for example 2030-01-31. Type never to remove the end date. Leave it empty to keep it."
+    llm_description: "YYYY-MM-DD or an ISO 8601 date and time. Use the word never to remove the end date. Leave empty to keep it."
+    form: llm
+  - name: downloads
+    type: select
+    required: false
+    default: "unchanged"
+    label:
+      en_US: "Downloads"
+    human_description:
+      en_US: "For a PDF, Office file or image."
+    llm_description: "on lets readers download the file, off stops it. Use unchanged unless the user asked."
+    form: llm
+    options:
+      - value: "unchanged"
+        label:
+          en_US: "Leave as it is"
+      - value: "on"
+        label:
+          en_US: "Allow"
+      - value: "off"
+        label:
+          en_US: "Do not allow"
+  - name: status
+    type: select
+    required: false
+    default: "unchanged"
+    label:
+      en_US: "Link Is"
+    human_description:
+      en_US: "Off means nobody can open it. Its report stays, and you can turn it on again."
+    llm_description: "off stops everyone from opening the link, on opens it again. Use unchanged unless the user asked."
+    form: llm
+    options:
+      - value: "unchanged"
+        label:
+          en_US: "Leave as it is"
+      - value: "on"
+        label:
+          en_US: "On"
+      - value: "off"
+        label:
+          en_US: "Off"
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: "The link to send."
+    id:
+      type: string
+      description: "The link's id. The other tools take it as Link."
+    title:
+      type: string
+      description: "The title readers see."
+extra:
+  python:
+    source: tools/update_link.py

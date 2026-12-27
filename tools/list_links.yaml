@@ -1,0 +1,54 @@
+identity:
+  name: list_links
+  author: llm-preneur
+  label:
+    en_US: "List Links"
+description:
+  human:
+    en_US: "List your recent links, or every link to one file."
+  llm: "List the user's ArtifactSend links, newest first, with how often each was opened. Use it to find a link by words in its title before calling link_report, link_for_person or update_link, or when the user asks what they shared. Fill in link to list every link to one file, with the ones made for one person each."
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Words in the Title"
+    human_description:
+      en_US: "Leave it empty for your latest links."
+    llm_description: "Words from the title to search for. Leave empty for the latest links."
+    form: llm
+  - name: link
+    type: string
+    required: false
+    label:
+      en_US: "All Links to This File"
+    human_description:
+      en_US: "Fill this in to list every link to one file, with the links made for people. Words in the Title is then not used."
+    llm_description: "An ArtifactSend link such as https://artifactsend.com/d/ab12cd34, or its id. Fill in only to list every link to that one file."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: "How Many"
+    human_description:
+      en_US: "From 1 to 50."
+    llm_description: "How many links to return, up to 50."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    links:
+      type: array
+      description: "The links, each with id, url, title, recipient, access, disabled, views and lastViewedAt."
+      items:
+        type: object
+    total:
+      type: number
+      description: "How many links matched."
+extra:
+  python:
+    source: tools/list_links.py

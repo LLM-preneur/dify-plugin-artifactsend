@@ -1,0 +1,32 @@
+identity:
+  author: llm-preneur
+  name: artifactsend
+  label:
+    en_US: ArtifactSend
+  description:
+    en_US: Share what your app makes as a tracked link, then see who read it, how far they got and when to follow up.
+  icon: icon.svg
+  tags:
+    - productivity
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: as_...
+    help:
+      en_US: In ArtifactSend, open API in the sidebar and select Make a key. The key starts with as_ and is shown once.
+    url: https://artifactsend.com/app/api
+tools:
+  - tools/share_content.yaml
+  - tools/share_file.yaml
+  - tools/link_for_person.yaml
+  - tools/link_report.yaml
+  - tools/list_links.yaml
+  - tools/update_link.yaml
+extra:
+  python:
+    source: provider/artifactsend.py

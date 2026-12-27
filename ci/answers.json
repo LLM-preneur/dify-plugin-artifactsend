@@ -1,0 +1,539 @@
+{
+ "GET /me": {
+  "user": {
+   "id": "b97a6b1dc11a48b12e6d",
+   "email": "dana@example.com",
+   "name": "pro"
+  },
+  "space": {
+   "id": "b97a6b1dc11a48b12e6d",
+   "name": "pro's space",
+   "plan": "free",
+   "role": "owner"
+  },
+  "key": {
+   "id": "egjn9rt2",
+   "name": "Dify"
+  },
+  "limits": {
+   "requestsPerMinute": 120,
+   "writesPerMinute": 30,
+   "uploadsAndDownloadsPerMinute": 20,
+   "maxUploadBytes": 31457280,
+   "maxArtifactsPerSpace": 2000
+  },
+  "version": "v1"
+ },
+ "POST /artifacts": {
+  "id": "lnk000000001",
+  "url": "https://artifactsend.com/d/khj7vq9q",
+  "title": "Weekly report",
+  "kind": "page",
+  "format": null,
+  "sizeBytes": 3335,
+  "version": 1,
+  "artifactId": "lnk000000001",
+  "recipient": null,
+  "dataRoomId": null,
+  "folder": null,
+  "linkName": null,
+  "access": {
+   "mode": "email",
+   "allow": [],
+   "expiresAt": null,
+   "notify": true,
+   "download": false,
+   "protect": false,
+   "invisibleWatermark": false,
+   "watermarkText": null,
+   "password": false
+  },
+  "questions": true,
+  "comments": true,
+  "readerAi": "questions",
+  "prototype": false,
+  "voiceFeedback": false,
+  "disabled": false,
+  "views": 0,
+  "lastViewedAt": null,
+  "createdAt": "2026-12-27T04:56:43.165Z",
+  "updatedAt": "2026-12-27T04:56:43.165Z",
+  "fileCount": 0,
+  "missingFiles": [],
+  "embed": {
+   "sites": [],
+   "signing": false
+  }
+ },
+ "GET /links/ID": {
+  "id": "lnk000000001",
+  "url": "https://artifactsend.com/d/khj7vq9q",
+  "title": "Weekly report",
+  "kind": "page",
+  "format": null,
+  "sizeBytes": 3335,
+  "version": 1,
+  "artifactId": "lnk000000001",
+  "recipient": null,
+  "dataRoomId": null,
+  "folder": null,
+  "linkName": null,
+  "access": {
+   "mode": "email",
+   "allow": [],
+   "expiresAt": null,
+   "notify": true,
+   "download": false,
+   "protect": false,
+   "invisibleWatermark": false,
+   "watermarkText": null,
+   "password": false
+  },
+  "questions": true,
+  "comments": true,
+  "readerAi": "questions",
+  "prototype": false,
+  "voiceFeedback": false,
+  "disabled": false,
+  "views": 1,
+  "lastViewedAt": "2026-12-27T04:58:13.169Z",
+  "createdAt": "2026-12-27T04:56:43.165Z",
+  "updatedAt": "2026-12-27T04:56:43.165Z",
+  "fileCount": 0,
+  "missingFiles": [],
+  "embed": {
+   "sites": [],
+   "signing": false
+  }
+ },
+ "GET /links/ID/report": {
+  "id": "lnk000000001",
+  "url": "https://artifactsend.com/d/khj7vq9q",
+  "title": "Weekly report",
+  "recipient": null,
+  "views": 1,
+  "readers": 1,
+  "readingNow": 1,
+  "downloads": 0,
+  "averageActiveSeconds": 90,
+  "medianReadPercent": 80,
+  "finishedPercent": 0,
+  "viewsPerDay": [
+   {
+    "day": "2026-11-28",
+    "views": 0
+   },
+   {
+    "day": "2026-11-29",
+    "views": 0
+   },
+   {
+    "day": "2026-11-30",
+    "views": 0
+   },
+   {
+    "day": "2026-12-01",
+    "views": 0
+   },
+   {
+    "day": "2026-12-02",
+    "views": 0
+   },
+   {
+    "day": "2026-12-03",
+    "views": 0
+   },
+   {
+    "day": "2026-12-04",
+    "views": 0
+   },
+   {
+    "day": "2026-12-05",
+    "views": 0
+   },
+   {
+    "day": "2026-12-06",
+    "views": 0
+   },
+   {
+    "day": "2026-12-07",
+    "views": 0
+   },
+   {
+    "day": "2026-12-08",
+    "views": 0
+   },
+   {
+    "day": "2026-12-09",
+    "views": 0
+   },
+   {
+    "day": "2026-12-10",
+    "views": 0
+   },
+   {
+    "day": "2026-12-11",
+    "views": 0
+   },
+   {
+    "day": "2026-12-12",
+    "views": 0
+   },
+   {
+    "day": "2026-12-13",
+    "views": 0
+   },
+   {
+    "day": "2026-12-14",
+    "views": 0
+   },
+   {
+    "day": "2026-12-15",
+    "views": 0
+   },
+   {
+    "day": "2026-12-16",
+    "views": 0
+   },
+   {
+    "day": "2026-12-17",
+    "views": 0
+   },
+   {
+    "day": "2026-12-18",
+    "views": 0
+   },
+   {
+    "day": "2026-12-19",
+    "views": 0
+   },
+   {
+    "day": "2026-12-20",
+    "views": 0
+   },
+   {
+    "day": "2026-12-21",
+    "views": 0
+   },
+   {
+    "day": "2026-12-22",
+    "views": 0
+   },
+   {
+    "day": "2026-12-23",
+    "views": 0
+   },
+   {
+    "day": "2026-12-24",
+    "views": 0
+   },
+   {
+    "day": "2026-12-25",
+    "views": 0
+   },
+   {
+    "day": "2026-12-26",
+    "views": 0
+   },
+   {
+    "day": "2026-12-27",
+    "views": 1
+   }
+  ],
+  "people": [
+   {
+    "email": "dana@example.com",
+    "name": null,
+    "namedByLink": false,
+    "verified": false,
+    "visits": 1,
+    "activeSeconds": 90,
+    "readPercent": 80,
+    "firstOpenedAt": "2026-12-27T04:56:43.169Z",
+    "lastOpenedAt": "2026-12-27T04:58:13.169Z",
+    "readingNow": true,
+    "device": "desktop",
+    "place": "New York",
+    "clicks": 0,
+    "copies": 0,
+    "downloads": 0,
+    "lastDownloadedAt": null,
+    "downloadedAt": [],
+    "readerAi": null
+   }
+  ],
+  "sections": [],
+  "topClicks": [],
+  "copiedText": []
+ },
+ "GET /artifacts/ID": {
+  "id": "lnk000000001",
+  "url": "https://artifactsend.com/d/khj7vq9q",
+  "title": "Weekly report",
+  "kind": "page",
+  "format": null,
+  "sizeBytes": 3335,
+  "version": 1,
+  "artifactId": "lnk000000001",
+  "recipient": null,
+  "dataRoomId": null,
+  "folder": null,
+  "linkName": null,
+  "access": {
+   "mode": "email",
+   "allow": [],
+   "expiresAt": null,
+   "notify": true,
+   "download": false,
+   "protect": false,
+   "invisibleWatermark": false,
+   "watermarkText": null,
+   "password": false
+  },
+  "questions": true,
+  "comments": true,
+  "readerAi": "questions",
+  "prototype": false,
+  "voiceFeedback": false,
+  "disabled": false,
+  "views": 1,
+  "lastViewedAt": "2026-12-27T04:58:13.169Z",
+  "createdAt": "2026-12-27T04:56:43.165Z",
+  "updatedAt": "2026-12-27T04:56:43.165Z",
+  "fileCount": 0,
+  "missingFiles": [],
+  "embed": {
+   "sites": [],
+   "signing": false
+  },
+  "personLinks": 0,
+  "dataRooms": 0,
+  "canEdit": true
+ },
+ "POST /artifacts/ID/links": {
+  "id": "q6yt5v857zxe",
+  "url": "https://artifactsend.com/d/3axvx78x",
+  "title": "Weekly report",
+  "kind": "page",
+  "format": null,
+  "sizeBytes": 3335,
+  "version": 1,
+  "artifactId": "lnk000000001",
+  "recipient": {
+   "name": "Dana",
+   "email": "dana@example.com"
+  },
+  "dataRoomId": null,
+  "folder": null,
+  "linkName": null,
+  "access": {
+   "mode": "email",
+   "allow": [],
+   "expiresAt": null,
+   "notify": true,
+   "download": false,
+   "protect": false,
+   "invisibleWatermark": false,
+   "watermarkText": null,
+   "password": false
+  },
+  "questions": true,
+  "comments": true,
+  "readerAi": "questions",
+  "prototype": false,
+  "voiceFeedback": false,
+  "disabled": false,
+  "views": 0,
+  "lastViewedAt": null,
+  "createdAt": "2026-12-27T04:56:43.173Z",
+  "updatedAt": "2026-12-27T04:56:43.173Z",
+  "fileCount": 0,
+  "missingFiles": [],
+  "embed": {
+   "sites": [],
+   "signing": false
+  }
+ },
+ "PATCH /links/ID": {
+  "id": "lnk000000001",
+  "url": "https://artifactsend.com/d/khj7vq9q",
+  "title": "Weekly report",
+  "kind": "page",
+  "format": null,
+  "sizeBytes": 3335,
+  "version": 1,
+  "artifactId": "lnk000000001",
+  "recipient": null,
+  "dataRoomId": null,
+  "folder": null,
+  "linkName": null,
+  "access": {
+   "mode": "email",
+   "allow": [],
+   "expiresAt": null,
+   "notify": true,
+   "download": true,
+   "protect": false,
+   "invisibleWatermark": false,
+   "watermarkText": null,
+   "password": false
+  },
+  "questions": true,
+  "comments": true,
+  "readerAi": "questions",
+  "prototype": false,
+  "voiceFeedback": false,
+  "disabled": false,
+  "views": 1,
+  "lastViewedAt": "2026-12-27T04:58:13.169Z",
+  "createdAt": "2026-12-27T04:56:43.165Z",
+  "updatedAt": "2026-12-27T04:56:43.174Z",
+  "fileCount": 0,
+  "missingFiles": [],
+  "embed": {
+   "sites": [],
+   "signing": false
+  }
+ },
+ "GET /artifacts": {
+  "data": [
+   {
+    "id": "lnk000000001",
+    "url": "https://artifactsend.com/d/khj7vq9q",
+    "title": "Weekly report",
+    "kind": "page",
+    "format": null,
+    "sizeBytes": 3335,
+    "version": 1,
+    "artifactId": "lnk000000001",
+    "recipient": null,
+    "dataRoomId": null,
+    "folder": null,
+    "linkName": null,
+    "access": {
+     "mode": "email",
+     "allow": [],
+     "expiresAt": null,
+     "notify": true,
+     "download": true,
+     "protect": false,
+     "invisibleWatermark": false,
+     "watermarkText": null,
+     "password": false
+    },
+    "questions": true,
+    "comments": true,
+    "readerAi": "questions",
+    "prototype": false,
+    "voiceFeedback": false,
+    "disabled": false,
+    "views": 1,
+    "lastViewedAt": "2026-12-27T04:58:13.169Z",
+    "createdAt": "2026-12-27T04:56:43.165Z",
+    "updatedAt": "2026-12-27T04:56:43.174Z",
+    "fileCount": 0,
+    "missingFiles": [],
+    "embed": {
+     "sites": [],
+     "signing": false
+    },
+    "personLinks": 1,
+    "dataRooms": 0,
+    "canEdit": true
+   }
+  ],
+  "total": 1,
+  "hasMore": false
+ },
+ "GET /artifacts/ID/links": {
+  "data": [
+   {
+    "id": "lnk000000001",
+    "url": "https://artifactsend.com/d/khj7vq9q",
+    "title": "Weekly report",
+    "kind": "page",
+    "format": null,
+    "sizeBytes": 3335,
+    "version": 1,
+    "artifactId": "lnk000000001",
+    "recipient": null,
+    "dataRoomId": null,
+    "folder": null,
+    "linkName": null,
+    "access": {
+     "mode": "email",
+     "allow": [],
+     "expiresAt": null,
+     "notify": true,
+     "download": true,
+     "protect": false,
+     "invisibleWatermark": false,
+     "watermarkText": null,
+     "password": false
+    },
+    "questions": true,
+    "comments": true,
+    "readerAi": "questions",
+    "prototype": false,
+    "voiceFeedback": false,
+    "disabled": false,
+    "views": 1,
+    "lastViewedAt": "2026-12-27T04:58:13.169Z",
+    "createdAt": "2026-12-27T04:56:43.165Z",
+    "updatedAt": "2026-12-27T04:56:43.174Z",
+    "fileCount": 0,
+    "missingFiles": [],
+    "embed": {
+     "sites": [],
+     "signing": false
+    },
+    "isFirstLink": true
+   },
+   {
+    "id": "q6yt5v857zxe",
+    "url": "https://artifactsend.com/d/3axvx78x",
+    "title": "Weekly report",
+    "kind": "page",
+    "format": null,
+    "sizeBytes": 3335,
+    "version": 1,
+    "artifactId": "lnk000000001",
+    "recipient": {
+     "name": "Dana",
+     "email": "dana@example.com"
+    },
+    "dataRoomId": null,
+    "folder": null,
+    "linkName": null,
+    "access": {
+     "mode": "email",
+     "allow": [],
+     "expiresAt": null,
+     "notify": true,
+     "download": true,
+     "protect": false,
+     "invisibleWatermark": false,
+     "watermarkText": null,
+     "password": false
+    },
+    "questions": true,
+    "comments": true,
+    "readerAi": "questions",
+    "prototype": false,
+    "voiceFeedback": false,
+    "disabled": false,
+    "views": 0,
+    "lastViewedAt": null,
+    "createdAt": "2026-12-27T04:56:43.173Z",
+    "updatedAt": "2026-12-27T04:56:43.175Z",
+    "fileCount": 0,
+    "missingFiles": [],
+    "embed": {
+     "sites": [],
+     "signing": false
+    },
+    "isFirstLink": false
+   }
+  ]
+ }
+}

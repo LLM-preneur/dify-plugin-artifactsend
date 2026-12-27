@@ -1,0 +1,56 @@
+# Packages the plugin with Dify's own CLI, checks it with the Marketplace validator, then installs it in a freshly started
+# Dify Community Edition and runs a workflow with it. The ArtifactSend API is played by ci/stub.py, so no key is needed.
+name: Test in a real Dify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  DIFY: 1.21.1
+  CLI: 0.6.20
+jobs:
+  dify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pyyaml pytest dify_plugin
+      - name: Unit tests
+        run: python -m pytest -q tests/test_units.py
+      - name: Package
+        run: |
+          curl -fsSL -o dify "https://github.com/langgenius/dify-plugin-daemon/releases/download/$CLI/dify-plugin-linux-amd64"
+          chmod +x dify && sudo mv dify /usr/local/bin/dify
+          mkdir /tmp/pkg && git archive --prefix=artifactsend/ HEAD | tar x -C /tmp/pkg
+          dify plugin package /tmp/pkg/artifactsend -o /tmp/pkg/artifactsend.difypkg
+      - name: Marketplace validator
+        run: |
+          git clone -q --depth 1 https://github.com/langgenius/dify-marketplace-toolkit.git /tmp/toolkit
+          pip install -q -r /tmp/toolkit/requirements.txt 2>/dev/null || true
+          python /tmp/toolkit/validator/validate-difypkg.py /tmp/pkg/artifactsend.difypkg --output-dir /tmp/report
+      - name: Start Dify
+        run: |
+          git clone -q --depth 1 --branch "$DIFY" https://github.com/langgenius/dify.git /tmp/dify
+          cd /tmp/dify/docker && cp .env.example .env
+          printf '\nFORCE_VERIFYING_SIGNATURE=false\nMARKETPLACE_ENABLED=true\n' >> .env
+          docker compose up -d --quiet-pull
+      - name: Use the plugin in Dify
+        run: |
+          # The same source, with one line changed: the API address points to the stand-in.
+          cp -r /tmp/pkg/artifactsend /tmp/pkg/test
+          sed -i 's#^BASE_URL = .*#BASE_URL = "http://172.17.0.1:4700"#' /tmp/pkg/test/artifactsend/api.py
+          dify plugin package /tmp/pkg/test -o /tmp/pkg/test.difypkg
+          python ci/stub.py 2> /tmp/stub.txt &
+          python ci/dify.py http://localhost /tmp/pkg/test.difypkg
+      - name: What the stand-in was asked
+        if: always()
+        run: cat /tmp/stub.txt || true
+      - name: Logs
+        if: failure()
+        run: cd /tmp/dify/docker && docker compose ps && docker compose logs --tail 80 plugin_daemon api

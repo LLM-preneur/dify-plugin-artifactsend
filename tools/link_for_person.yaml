@@ -1,0 +1,62 @@
+identity:
+  name: link_for_person
+  author: llm-preneur
+  label:
+    en_US: "Link for One Person"
+description:
+  human:
+    en_US: "Make a link to something you already shared for one person, so their reading shows on its own."
+  llm: "Make a separate link for one named person to a file or page that is already on ArtifactSend, so its report shows what that person read. Use it once per person when the user sends the same document to several people. Share the document first with share_content or share_file. It does not send an email, so give the link to the user to send."
+parameters:
+  - name: link
+    type: string
+    required: true
+    label:
+      en_US: "Link"
+    human_description:
+      en_US: "The file or page to send. Paste its link, or use the id from Share Content or Share File."
+    llm_description: "An ArtifactSend link such as https://artifactsend.com/d/ab12cd34, or its id. It must be something already shared on ArtifactSend."
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "Name"
+    human_description:
+      en_US: "Who it is for, such as Dana. Give a name, an email, or both."
+    llm_description: "The person's name as the user gave it. Name or email is required."
+    form: llm
+  - name: email
+    type: string
+    required: false
+    label:
+      en_US: "Email"
+    human_description:
+      en_US: "Their email address."
+    llm_description: "The person's email address, only when the user gave it. Never guess one."
+    form: llm
+  - name: only_them
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: "Only This Person Can Open It"
+    human_description:
+      en_US: "They prove the email with Google or a code first. Needs Email."
+    llm_description: "true when nobody else may open the link. Needs email."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: "The link to send."
+    id:
+      type: string
+      description: "The link's id. The other tools take it as Link."
+    title:
+      type: string
+      description: "The title readers see."
+extra:
+  python:
+    source: tools/link_for_person.py
